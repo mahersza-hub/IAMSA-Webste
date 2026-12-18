@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Join IAMSA</title>
 <link rel="icon" type="image/png" href="assets/iamsa-logo.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -47,7 +47,7 @@
   <span class="section-label">Apply Now</span>
   <h2>Choose your path.</h2>
   <p class="section-intro">Select the application that fits you. All forms are reviewed within 5 working days.</p>
-  <p class="section-intro" style="font-size:0.9em;">These forms are hosted by Google Forms, which may set cookies when a form loads. By submitting a form you agree to our <a href="terms.html">Terms of Use</a>. We use your answers as described in our <a href="privacy.html">Privacy Notice</a>.</p>
+  <p class="section-intro" style="font-size:0.9em;">These forms are hosted by Google Forms and only load when you choose to load them. By submitting a form you agree to our <a href="terms.html">Terms of Use</a>. We use your answers as described in our <a href="privacy.html">Privacy Notice</a>.</p>
 
   <div class="tab-nav">
     <button class="tab-btn" onclick="showTab('member', this)">Member Sign-Up</button>
@@ -58,7 +58,11 @@
   <div class="tab-panes">
     <div class="tab-pane" id="tab-member">
       <div class="form-wrap">
-        <iframe data-src="https://docs.google.com/forms/d/e/1FAIpQLSc0Ez_AAnSOoAODpcnQEp1rWcf6AChGCyMgNWw3cpuYAh89Pg/viewform?embedded=true" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0" style="display:block;border:none;">Loading…</iframe>
+        <div class="form-consent">
+          <p>This form is hosted by Google Forms. Loading it lets Google set cookies on your device (see our <a href="cookies.html">Cookie Policy</a>). Prefer not to? Email <a href="mailto:admin@iamsa.org">admin@iamsa.org</a> and we will send you another way to apply.</p>
+          <button type="button" class="btn-sm" onclick="loadForm(this)">Load the form</button>
+        </div>
+        <iframe hidden data-src="https://docs.google.com/forms/d/e/1FAIpQLSc0Ez_AAnSOoAODpcnQEp1rWcf6AChGCyMgNWw3cpuYAh89Pg/viewform?embedded=true" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0" style="display:block;border:none;">Loading…</iframe>
       </div>
     </div>
 
@@ -68,7 +72,11 @@
         <p>One regional lead per UK medical school. You are the IAMSA presence at your institution, organising local events, recruiting members, and connecting your school to the national network. Commitment: 2 to 4 hours per month.</p>
       </div>
       <div class="form-wrap">
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeDJuV7-1mMMP80_9EZOgZRkxvojX87tPy4L0xjI8bWcVnFJQ/viewform?embedded=true" width="100%" height="1800" frameborder="0" marginheight="0" marginwidth="0" style="display:block;border:none;">Loading…</iframe>
+        <div class="form-consent">
+          <p>This form is hosted by Google Forms. Loading it lets Google set cookies on your device (see our <a href="cookies.html">Cookie Policy</a>). Prefer not to? Email <a href="mailto:admin@iamsa.org">admin@iamsa.org</a> and we will send you another way to apply.</p>
+          <button type="button" class="btn-sm" onclick="loadForm(this)">Load the form</button>
+        </div>
+        <iframe hidden data-src="https://docs.google.com/forms/d/e/1FAIpQLSeDJuV7-1mMMP80_9EZOgZRkxvojX87tPy4L0xjI8bWcVnFJQ/viewform?embedded=true" width="100%" height="1800" frameborder="0" marginheight="0" marginwidth="0" style="display:block;border:none;">Loading…</iframe>
       </div>
     </div>
 
@@ -78,7 +86,11 @@
         <p>Establish IAMSA's presence in your country: Ireland, USA, Canada, Australia, Germany, Singapore, or propose a new country. Build the local network. Named international representative on all IAMSA communications.</p>
       </div>
       <div class="form-wrap">
-        <iframe data-src="https://docs.google.com/forms/d/e/1FAIpQLSdF5RLRqpx00ZdZ-wVadHl4OiEM21tbkPn_0imP8C27BXSGdA/viewform?embedded=true" width="100%" height="1800" frameborder="0" marginheight="0" marginwidth="0" style="display:block;border:none;">Loading…</iframe>
+        <div class="form-consent">
+          <p>This form is hosted by Google Forms. Loading it lets Google set cookies on your device (see our <a href="cookies.html">Cookie Policy</a>). Prefer not to? Email <a href="mailto:admin@iamsa.org">admin@iamsa.org</a> and we will send you another way to apply.</p>
+          <button type="button" class="btn-sm" onclick="loadForm(this)">Load the form</button>
+        </div>
+        <iframe hidden data-src="https://docs.google.com/forms/d/e/1FAIpQLSdF5RLRqpx00ZdZ-wVadHl4OiEM21tbkPn_0imP8C27BXSGdA/viewform?embedded=true" width="100%" height="1800" frameborder="0" marginheight="0" marginwidth="0" style="display:block;border:none;">Loading…</iframe>
       </div>
     </div>
   </div>
@@ -195,13 +207,19 @@
     var pane = document.getElementById('tab-' + name);
     pane.classList.add('active');
     if (btn) btn.classList.add('active');
-    // First activation: swap data-src to src. clip-path keeps the iframe
-    // in the layout so it already has real dimensions — no timing tricks needed.
-    var iframe = pane.querySelector('iframe[data-src]');
+  }
+
+  // Google Forms set non-essential cookies, so a form only loads after the
+  // visitor clicks to load it (PECR regulation 6).
+  function loadForm(btn) {
+    var wrap = btn.closest('.form-wrap');
+    var iframe = wrap.querySelector('iframe[data-src]');
     if (iframe) {
       iframe.src = iframe.getAttribute('data-src');
       iframe.removeAttribute('data-src');
+      iframe.hidden = false;
     }
+    btn.parentNode.remove();
   }
 
   // Auto-activate tab from URL hash (e.g. join.html#tab-lead)
