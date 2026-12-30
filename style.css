@@ -937,3 +937,7 @@ footer { background: var(--ink); color: var(--paper); padding: 36px 60px; }
 .form-consent p { margin: 0 0 14px; }
 .form-wrap iframe[hidden] { display: none !important; }
 .form-wrap .form-consent { border: none; }
+.mp-lead__person { padding: 4px 0; }
+.mp-lead__person + .mp-lead__person { border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 4px; }
+.mp-lead__person strong { display: block; }
+.mp-lead__person span { display: block; font-size: 0.76rem; color: var(--muted); line-height: 1.45; }

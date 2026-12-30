@@ -4,41 +4,42 @@
   if (!map) return;
 
   var DATA = {
-    sunderland: { city: "Sunderland", region: "North East", status: "active", lead: "Mokshagna Krishna Kasireddy", schools: ["University of Sunderland"] },
-    liverpool: { city: "Liverpool", region: "North West", status: "active", lead: "Antonios Gaitanis", schools: ["University of Liverpool"] },
-    preston: { city: "Preston", region: "North West", status: "active", lead: "Raya Shiju Abraham", schools: ["University of Lancashire"] },
-    leicester: { city: "Leicester", region: "East Midlands", status: "active", lead: "Nishant Soni", schools: ["University of Leicester"] },
-    bristol: { city: "Bristol", region: "South West", status: "active", lead: "Daniella Adebayo", schools: ["University of Bristol"] },
-    plymouth: { city: "Plymouth", region: "South West", status: "active", lead: "Sabrin Osman", schools: ["University of Plymouth (Peninsula Medical School)"] },
-    london: { city: "London", region: "London", status: "open", lead: null, schools: ["Imperial College London", "King's College London", "University College London", "Queen Mary University of London", "City St George's, University of London"] },
-    birmingham: { city: "Birmingham", region: "West Midlands", status: "open", lead: null, schools: ["University of Birmingham", "Aston University"] },
-    manchester: { city: "Manchester", region: "North West", status: "open", lead: null, schools: ["University of Manchester"] },
-    leeds: { city: "Leeds", region: "Yorkshire", status: "open", lead: null, schools: ["University of Leeds"] },
-    newcastle: { city: "Newcastle", region: "North East", status: "open", lead: null, schools: ["Newcastle University"] },
-    edinburgh: { city: "Edinburgh", region: "Scotland", status: "open", lead: null, schools: ["University of Edinburgh"] },
-    glasgow: { city: "Glasgow", region: "Scotland", status: "open", lead: null, schools: ["University of Glasgow"] },
-    cardiff: { city: "Cardiff", region: "Wales", status: "open", lead: null, schools: ["Cardiff University"] },
-    aberdeen: { city: "Aberdeen", region: "Scotland", status: "open", lead: null, schools: ["University of Aberdeen"] },
-    dundee: { city: "Dundee", region: "Scotland", status: "open", lead: null, schools: ["University of Dundee", "Scottish Graduate Entry Medicine (Dundee & St Andrews)"] },
-    belfast: { city: "Belfast", region: "Northern Ireland", status: "open", lead: null, schools: ["Queen's University Belfast"] },
-    derry: { city: "Derry", region: "Northern Ireland", status: "open", lead: null, schools: ["Ulster University"] },
-    swansea: { city: "Swansea", region: "Wales", status: "open", lead: null, schools: ["Swansea University"] },
-    sheffield: { city: "Sheffield", region: "Yorkshire", status: "open", lead: null, schools: ["University of Sheffield"] },
-    york: { city: "York", region: "Yorkshire", status: "open", lead: null, schools: ["Hull York Medical School (Hull & York)"] },
-    nottingham: { city: "Nottingham", region: "East Midlands", status: "open", lead: null, schools: ["University of Nottingham"] },
-    keele: { city: "Keele", region: "West Midlands", status: "open", lead: null, schools: ["Keele University"] },
-    coventry: { city: "Coventry", region: "West Midlands", status: "open", lead: null, schools: ["University of Warwick"] },
-    lancaster: { city: "Lancaster", region: "North West", status: "open", lead: null, schools: ["Lancaster University"] },
-    ormskirk: { city: "Ormskirk", region: "North West", status: "open", lead: null, schools: ["Edge Hill University"] },
-    norwich: { city: "Norwich", region: "East of England", status: "open", lead: null, schools: ["University of East Anglia"] },
-    cambridge: { city: "Cambridge", region: "East of England", status: "open", lead: null, schools: ["University of Cambridge"] },
-    chelmsford: { city: "Chelmsford", region: "East of England", status: "open", lead: null, schools: ["Anglia Ruskin University"] },
-    buckingham: { city: "Buckingham", region: "South East", status: "open", lead: null, schools: ["University of Buckingham"] },
-    oxford: { city: "Oxford", region: "South East", status: "open", lead: null, schools: ["University of Oxford"] },
-    canterbury: { city: "Canterbury", region: "South East", status: "open", lead: null, schools: ["Kent and Medway Medical School"] },
-    brighton: { city: "Brighton", region: "South East", status: "open", lead: null, schools: ["Brighton and Sussex Medical School"] },
-    southampton: { city: "Southampton", region: "South East", status: "open", lead: null, schools: ["University of Southampton"] },
-    exeter: { city: "Exeter", region: "South West", status: "open", lead: null, schools: ["University of Exeter"] }
+    sunderland: { city: "Sunderland", region: "North East", status: "active", leads: [{ name: "Mokshagna Krishna Kasireddy", school: "University of Sunderland" }, { name: "Salma Salim", school: "University of Sunderland" }], schools: ["University of Sunderland"] },
+    liverpool: { city: "Liverpool", region: "North West", status: "active", leads: [{ name: "Antonios Gaitanis", school: "University of Liverpool" }, { name: "Yusef Alsiwan", school: "University of Liverpool" }], schools: ["University of Liverpool"] },
+    preston: { city: "Preston", region: "North West", status: "active", leads: [{ name: "Raya Shiju Abraham", school: "University of Lancashire" }], schools: ["University of Lancashire"] },
+    leicester: { city: "Leicester", region: "East Midlands", status: "active", leads: [{ name: "Nishant Soni", school: "Leicester Medical School" }], schools: ["University of Leicester"] },
+    bristol: { city: "Bristol", region: "South West", status: "active", leads: [{ name: "Daniella Adebayo", school: "University of Bristol" }], schools: ["University of Bristol"] },
+    plymouth: { city: "Plymouth", region: "South West", status: "active", leads: [{ name: "Sabrin Osman", school: "Peninsula Medical School" }], schools: ["University of Plymouth (Peninsula Medical School)"] },
+    london: { city: "London", region: "London", status: "active", leads: [{ name: "Harsh Doshi", school: "Barts and The London School of Medicine and Dentistry" }, { name: "Rooman Fatima", school: "Brunel University London" }, { name: "Anwar Abdulwahid", school: "Brunel University London" }], schools: ["Imperial College London", "King's College London", "University College London", "Queen Mary University of London", "City St George's, University of London", "Brunel University London"] },
+    birmingham: { city: "Birmingham", region: "West Midlands", status: "active", leads: [{ name: "Brandon Shu Huang Low", school: "University of Birmingham" }], schools: ["University of Birmingham", "Aston University"] },
+    manchester: { city: "Manchester", region: "North West", status: "open", leads: [], schools: ["University of Manchester"] },
+    leeds: { city: "Leeds", region: "Yorkshire", status: "open", leads: [], schools: ["University of Leeds"] },
+    newcastle: { city: "Newcastle", region: "North East", status: "open", leads: [], schools: ["Newcastle University"] },
+    edinburgh: { city: "Edinburgh", region: "Scotland", status: "open", leads: [], schools: ["University of Edinburgh"] },
+    glasgow: { city: "Glasgow", region: "Scotland", status: "open", leads: [], schools: ["University of Glasgow"] },
+    cardiff: { city: "Cardiff", region: "Wales", status: "open", leads: [], schools: ["Cardiff University"] },
+    aberdeen: { city: "Aberdeen", region: "Scotland", status: "active", leads: [{ name: "Pravinth Nimalan", school: "University of Aberdeen" }], schools: ["University of Aberdeen"] },
+    dundee: { city: "Dundee", region: "Scotland", status: "open", leads: [], schools: ["University of Dundee", "Scottish Graduate Entry Medicine (Dundee & St Andrews)"] },
+    belfast: { city: "Belfast", region: "Northern Ireland", status: "open", leads: [], schools: ["Queen's University Belfast"] },
+    derry: { city: "Derry", region: "Northern Ireland", status: "open", leads: [], schools: ["Ulster University"] },
+    swansea: { city: "Swansea", region: "Wales", status: "open", leads: [], schools: ["Swansea University"] },
+    sheffield: { city: "Sheffield", region: "Yorkshire", status: "active", leads: [{ name: "Berkay Barash", school: "University of Sheffield" }], schools: ["University of Sheffield"] },
+    york: { city: "York", region: "Yorkshire", status: "open", leads: [], schools: ["Hull York Medical School (Hull & York)"] },
+    nottingham: { city: "Nottingham", region: "East Midlands", status: "active", leads: [{ name: "Pranav Ragmanu", school: "University of Nottingham" }], schools: ["University of Nottingham"] },
+    keele: { city: "Keele", region: "West Midlands", status: "active", leads: [{ name: "Swarna Kempe Gowda", school: "Keele University School of Medicine (University Hospitals of North Midlands)" }], schools: ["Keele University"] },
+    coventry: { city: "Coventry", region: "West Midlands", status: "open", leads: [], schools: ["University of Warwick"] },
+    lancaster: { city: "Lancaster", region: "North West", status: "open", leads: [], schools: ["Lancaster University"] },
+    ormskirk: { city: "Ormskirk", region: "North West", status: "open", leads: [], schools: ["Edge Hill University"] },
+    norwich: { city: "Norwich", region: "East of England", status: "open", leads: [], schools: ["University of East Anglia"] },
+    cambridge: { city: "Cambridge", region: "East of England", status: "open", leads: [], schools: ["University of Cambridge"] },
+    chelmsford: { city: "Chelmsford", region: "East of England", status: "open", leads: [], schools: ["Anglia Ruskin University"] },
+    buckingham: { city: "Buckingham", region: "South East", status: "active", leads: [{ name: "Syed Baqir Ali Shah", school: "University of Buckingham" }], schools: ["University of Buckingham"] },
+    oxford: { city: "Oxford", region: "South East", status: "open", leads: [], schools: ["University of Oxford"] },
+    canterbury: { city: "Canterbury", region: "South East", status: "open", leads: [], schools: ["Kent and Medway Medical School"] },
+    brighton: { city: "Brighton", region: "South East", status: "open", leads: [], schools: ["Brighton and Sussex Medical School"] },
+    southampton: { city: "Southampton", region: "South East", status: "open", leads: [], schools: ["University of Southampton"] },
+    exeter: { city: "Exeter", region: "South West", status: "open", leads: [], schools: ["University of Exeter"] },
+    bangor: { city: "Bangor", region: "Wales", status: "active", leads: [{ name: "Sanvi Mahajan", school: "Bangor University" }], schools: ["Bangor University (North Wales Medical School)"] }
   };
 
   var elDefault = map.querySelector('[data-mp="default"]');
@@ -83,11 +84,19 @@
       elLead.innerHTML = '';
       var k = document.createElement('span');
       k.className = 'mp-lead__role';
-      k.textContent = 'Regional Lead';
-      var v = document.createElement('strong');
-      v.textContent = d.lead;
+      k.textContent = d.leads.length > 1 ? 'Regional Leads' : 'Regional Lead';
       elLead.appendChild(k);
-      elLead.appendChild(v);
+      for (var j = 0; j < d.leads.length; j++) {
+        var row = document.createElement('div');
+        row.className = 'mp-lead__person';
+        var v = document.createElement('strong');
+        v.textContent = d.leads[j].name;
+        var s = document.createElement('span');
+        s.textContent = d.leads[j].school;
+        row.appendChild(v);
+        row.appendChild(s);
+        elLead.appendChild(row);
+      }
       elLead.hidden = false;
 
       elStatus.textContent = '● Chapter active';
@@ -139,7 +148,8 @@
     jordan: { country: "Jordan", reps: [{ name: "Omar Yousef Farghal", uni: "Jordan University of Science and Technology" }] },
     afghanistan: { country: "Afghanistan", reps: [{ name: "Mohammad Osman Haidari", uni: "Kateb University" }] },
     lebanon: { country: "Lebanon", reps: [{ name: "Ali Majed", uni: "Lebanese American University" }] },
-    usa: { country: "United States", reps: [{ name: "Neha Jain", uni: "Medical College of Wisconsin" }] }
+    usa: { country: "United States", reps: [{ name: "Neha Jain", uni: "Medical College of Wisconsin" }] },
+    pakistan: { country: "Pakistan", reps: [{ name: "Ahmad Khan", uni: "University of Health Sciences, Lahore" }] }
   };
 
   var elDefault = map.querySelector('[data-mp="default"]');
