@@ -148,8 +148,13 @@
     jordan: { country: "Jordan", reps: [{ name: "Omar Yousef Farghal", uni: "Jordan University of Science and Technology" }] },
     afghanistan: { country: "Afghanistan", reps: [{ name: "Mohammad Osman Haidari", uni: "Kateb University" }] },
     lebanon: { country: "Lebanon", reps: [{ name: "Ali Majed", uni: "Lebanese American University" }] },
-    usa: { country: "United States", reps: [{ name: "Neha Jain", uni: "Medical College of Wisconsin" }] },
-    pakistan: { country: "Pakistan", reps: [{ name: "Ahmad Khan", uni: "University of Health Sciences, Lahore" }] }
+    usa: { country: "United States", reps: [{ name: "Neha Jain", uni: "Medical College of Wisconsin" }, { name: "Mohammad Badawy", uni: "University of New Mexico" }] },
+    pakistan: { country: "Pakistan", reps: [{ name: "Ahmad Khan", uni: "University of Health Sciences, Lahore" }, { name: "Nayab Iftikhar", uni: "Liaquat College of Medicine and Dentistry, Karachi" }, { name: "Syed Kumail Bukhari", uni: "Sheikh Zayed Medical College, Rahim Yar Khan" }] },
+    iran: { country: "Iran", reps: [{ name: "Parsa BabaAli", uni: "Birjand University of Medical Sciences" }, { name: "Fatemeh Imaninejad", uni: "Islamic Azad University, Najafabad Branch" }] },
+    nepal: { country: "Nepal", reps: [{ name: "Parth Guragain", uni: "Birat Medical College, Kathmandu University" }] },
+    germany: { country: "Germany", reps: [{ name: "Hanya Heiß", uni: "Kiel University (CAU)" }] },
+    bulgaria: { country: "Bulgaria", reps: [{ name: "Sara Sarfraz", uni: "Trakia University, Faculty of Medicine" }] },
+    italy: { country: "Italy", reps: [{ name: "Marie Sofia Vanzo", uni: "University of Pavia" }, { name: "Coral Da Ros", uni: "University of Pavia" }] }
   };
 
   var elDefault = map.querySelector('[data-mp="default"]');
