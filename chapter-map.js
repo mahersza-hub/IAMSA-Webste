@@ -21,7 +21,7 @@
     aberdeen: { city: "Aberdeen", region: "Scotland", status: "active", leads: [{ name: "Pravinth Nimalan", school: "University of Aberdeen" }], schools: ["University of Aberdeen"] },
     dundee: { city: "Dundee", region: "Scotland", status: "open", leads: [], schools: ["University of Dundee", "Scottish Graduate Entry Medicine (Dundee & St Andrews)"] },
     belfast: { city: "Belfast", region: "Northern Ireland", status: "open", leads: [], schools: ["Queen's University Belfast"] },
-    derry: { city: "Derry", region: "Northern Ireland", status: "open", leads: [], schools: ["Ulster University"] },
+    derry: { city: "Derry", region: "Northern Ireland", status: "active", leads: [{ name: "Yankit Magan", school: "Ulster University" }], schools: ["Ulster University"] },
     swansea: { city: "Swansea", region: "Wales", status: "open", leads: [], schools: ["Swansea University"] },
     sheffield: { city: "Sheffield", region: "Yorkshire", status: "active", leads: [{ name: "Berkay Barash", school: "University of Sheffield" }], schools: ["University of Sheffield"] },
     york: { city: "York", region: "Yorkshire", status: "open", leads: [], schools: ["Hull York Medical School (Hull & York)"] },
